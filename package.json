@@ -1,0 +1,46 @@
+{
+  "name": "sysaid-connect",
+  "version": "1.0.0",
+  "description": "A simple CAP project connecting to external OData service.",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "start:debug": "DEBUG=* cds run"
+  },
+  "dependencies": {
+    "@sap/cds": "^9.x",
+    "express": "^4",
+    "@sap-cloud-sdk/connectivity": "^3",
+    "@sap-cloud-sdk/http-client": "^3",
+    "@sap-cloud-sdk/resilience": "^3",
+    "@sap/xssec": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2",
+    "@cap-js/cds-types": "^0.13.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "cds": {
+    "requires": {
+      "api_sales_order_srv": {
+        "kind": "odata-v2",
+        "model": "srv/external/api_sales_order_srv",
+        "csrf": true,
+        "csrfInBatch": true,
+                  "credentials": {
+            "destination": "SYSAID_GBS",
+            "path": "/sap/opu/odata/sap/api_sales_order_srv/"
+          }
+              },
+      "[production]": {
+        "auth": "xsuaa"
+      }
+    }
+  }
+
+
+
+
+}

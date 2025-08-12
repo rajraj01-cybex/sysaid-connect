@@ -1,0 +1,24 @@
+---
+applications:
+  - name: sysaid-connect
+    memory: 512M
+    buildpacks:
+      - nodejs_buildpack
+    command: npm start
+    services:
+      - connectivity-service-instance
+      - sysaid-connect-uaa
+      - destination-service
+    env:
+      CDS_REQUIRES_API_SALES_ORDER_SRV: >
+        {
+          "kind": "odata-v2",
+          "model": "srv/external/api_sales_order_srv",
+          "csrf": true,
+          "csrfInBatch": true,
+          "credentials": {
+            "destination": "SYSAID_GBS",
+            "path": "/sap/opu/odata/sap/API_SALES_ORDER_SRV"
+          }
+        }
+      SAP_JWT_TRUST_ACL: '[{"clientid":"*","identityzone":"*"}]'
